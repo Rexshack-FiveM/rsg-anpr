@@ -1,5 +1,5 @@
 -- The cameras along the roads. The server looks at the positions of the cars itself, so nothing here depends on a player's game.
-local core, guarded, fail = A.core, A.guarded, A.fail
+local guarded, fail = A.guarded, A.fail
 local C = Config.Camera
 local cams = {}    -- [key] = { key, label, at, row }
 local inside = {}  -- [src] = the camera this driver is in front of, and the car: 'key|entity'

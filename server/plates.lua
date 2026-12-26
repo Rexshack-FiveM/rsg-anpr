@@ -1,5 +1,5 @@
 -- The watch list, the owners of cars, and whether a plate is a hit.
-local core, guarded, fail = A.core, A.guarded, A.fail
+local guarded, fail = A.guarded, A.fail
 local list = {}  -- [plate] = { plate, shown, kind, note, officer, created }: put there by officers, saved
 local auto = {}  -- [plate] = { plate, shown, kind, note, created, till }: reported by other resources, gone after a restart
 local known = {} -- [plate] = { at, cid, name }: owners, kept for a short time

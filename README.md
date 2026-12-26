@@ -31,6 +31,9 @@ See DOCS.md for details.
 Uses the shared webhook system of rsg-core, channel `anpr`. Set `set rsg_webhook_anpr "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Logged: changes to the watch list (`Config.LogList`), hits at the cameras (`Config.LogHits`) and cameras added or removed by staff (`Config.LogAdmin`).
 
+## 1.0.1: clean-up
+Unused code is gone. Nothing works differently.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

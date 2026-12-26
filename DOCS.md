@@ -65,6 +65,9 @@ None of this has been seen in the game yet.
 - The width and range of the reader, and that the display does not cover other parts of the screen (`Reader.position`).
 - The warning sound and the keys K and I.
 
+## 1.0.1: clean-up
+Unused code is gone. Nothing works differently.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
