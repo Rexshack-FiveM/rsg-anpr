@@ -34,6 +34,9 @@ Logged: changes to the watch list (`Config.LogList`), hits at the cameras (`Conf
 ## 1.0.1: clean-up
 Unused code is gone. Nothing works differently.
 
+## 1.0.3: custom number plates
+A car on the watch list that gets another number plate (rsg-dealership 1.15.0, rsg-mechanic 1.3.0) stays on it under the new plate, with the old one in the note. Cars that went past a camera before keep the plate that was seen.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

@@ -3,6 +3,7 @@ local guarded, fail = A.guarded, A.fail
 local list = {}  -- [plate] = { plate, shown, kind, note, officer, created }: put there by officers, saved
 local auto = {}  -- [plate] = { plate, shown, kind, note, created, till }: reported by other resources, gone after a restart
 local known = {} -- [plate] = { at, cid, name }: owners, kept for a short time
+local renamed = {} -- [old plate] = new plate, for as long as a plate in auto was changed
 local kinds = {}
 for _, k in ipairs(Config.Kinds) do kinds[k] = true end
 local OWNER_SECONDS = 120
@@ -46,6 +47,7 @@ end
 local function clean()
     local now = os.time()
     for key, e in pairs(auto) do if now >= e.till then auto[key] = nil end end
+    for old, new in pairs(renamed) do if not auto[new] then renamed[old] = nil end end
     for key, k in pairs(known) do if now - k.at > OWNER_SECONDS then known[key] = nil end end
     for key, e in pairs(list) do
         if not valid(e) then
@@ -136,10 +138,39 @@ end)
 -- Unflag: takes off what Flag put there.
 exports('Unflag', function(plate)
     local key = PlateKey(plate)
+    if key and not auto[key] then key, renamed[key] = renamed[key], nil end
     if not key or not auto[key] then return false end
     auto[key] = nil
     return true
 end)
+-- A car got another number plate (rsg-dealership): the police keep looking for the car. The old plate is added to the note.
+AddEventHandler('rsg-dealership:server:plateChanged', function(old, new)
+    local from, to = PlateKey(old), PlateKey(new)
+    if not from or not to then return end
+    known[from], known[to] = nil, nil
+    if from == to then -- only the spaces changed
+        for _, e in pairs({ list[to] or false, auto[to] or false }) do if e then e.shown = new end end
+        if list[to] then MySQL.update('UPDATE rsg_anpr_plates SET shown = ? WHERE plate = ?', { new, to }) end
+        return
+    end
+    local function follow(e)
+        local note = (e.note ~= '' and e.note .. ' ' or '') .. ('(%s)'):format(old)
+        e.plate, e.shown = to, new
+        if (utf8.len(note) or #note) <= Config.NoteLength then e.note = note end
+        return e
+    end
+    local a, e = auto[from], list[from]
+    if a then
+        auto[from], auto[to] = nil, follow(a)
+        for was, now in pairs(renamed) do if now == from then renamed[was] = to end end
+        renamed[to], renamed[from] = nil, to
+    end
+    if not e then return end
+    list[from], list[to] = nil, follow(e)
+    MySQL.update.await('DELETE FROM rsg_anpr_plates WHERE plate = ?', { to })
+    MySQL.update.await('UPDATE rsg_anpr_plates SET plate = ?, shown = ?, note = ? WHERE plate = ?', { to, e.shown, e.note, from })
+end)
+
 -- Check: { kind, note } when the plate is on the list, otherwise nil. Does not look at wanted owners.
 exports('Check', function(plate)
     local key = PlateKey(plate)
