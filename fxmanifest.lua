@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'rsg-anpr'
 author 'RexShack'
-version '1.0.1'
+version '1.0.2'
 repository 'https://github.com/Rexshack-FiveM/rsg-anpr'
 description 'RSG number plate recognition for the police of FiveM for GTA V Enhanced: a plate reader in patrol cars, cameras along the roads and a watch list'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua' }

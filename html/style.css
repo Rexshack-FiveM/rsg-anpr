@@ -8,8 +8,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 /* reader */
 #reader { position: absolute; width: 330px; padding: 8px 10px 10px; border-radius: 10px; border-top: 3px solid var(--accent); background: var(--bg); font-size: 13px; }
-#reader.top { left: 50%; top: 64px; transform: translateX(-50%); }
-#reader.bottom { left: 50%; bottom: 30vh; transform: translateX(-50%); }
+#reader.top { left: 50%; top: max(84px, 7.8vh); transform: translateX(-50%); }
+#reader.bottom { left: 50%; bottom: 36vh; transform: translateX(-50%); }
 #reader.left { left: 24px; top: 38%; }
 #reader.right { right: 24px; top: 14%; }
 .bar { display: flex; align-items: center; gap: 7px; color: var(--accent); letter-spacing: .06em; }
