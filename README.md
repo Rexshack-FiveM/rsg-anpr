@@ -40,3 +40,6 @@ A car on the watch list that gets another number plate (rsg-dealership 1.15.0, r
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
+
+## License
+Copyright (C) 2026 RexShack. Released under the [GNU General Public License v3.0](LICENSE) (GPLv3).
